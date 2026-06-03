@@ -9,9 +9,6 @@ trigger:
 pool:
   name: PromptShield-PC
 
-variables:
-  NODE_VERSION: '20.x'
-
 stages:
 
   - stage: Test
@@ -20,11 +17,6 @@ stages:
       - job: UnitTests
         displayName: Run unit tests
         steps:
-          - task: NodeTool@0
-            inputs:
-              versionSpec: $(NODE_VERSION)
-            displayName: Set up Node.js $(NODE_VERSION)
-
           - script: npm ci
             displayName: Install dependencies
 
@@ -39,11 +31,6 @@ stages:
       - job: PublishToNpm
         displayName: Build and publish package
         steps:
-          - task: NodeTool@0
-            inputs:
-              versionSpec: $(NODE_VERSION)
-            displayName: Set up Node.js $(NODE_VERSION)
-
           - script: npm ci
             displayName: Install dependencies
 
